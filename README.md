@@ -110,6 +110,22 @@ npm run bots -- 60 --partida       # además juegan solas todas las preguntas y 
 
 Al terminar (o con Ctrl+C) muestra cuántos entraron, cuánto tardó el servidor en responder y los errores. Opciones: `--url`, `--clave`, `--reiniciar` (borra la partida antes de empezar) y `--limpiar` (al terminar). En la laptop de desarrollo, 150 bots juegan la partida completa sin errores y el servidor responde en menos de 20 ms.
 
+## Versión estática (para la carpeta del curso)
+
+```bash
+npm run build:static                         # genera dist-static/
+npm run build:static -- --salida ../ruta/de/la/carpeta/del/grupo
+```
+
+Genera un `index.html` que lo lleva todo dentro (estilos, fuentes, contenido y código) y la carpeta `img/`. Abre con doble clic, sin servidor ni internet, y funciona igual en GitHub Pages.
+
+- Se navega con `←` `→`, espacio, AvPág/RePág, deslizando en el celular o con la barra de abajo, que tiene un menú para saltar a cada sección y se esconde sola. `F` pone pantalla completa.
+- Las preguntas quedan en **modo práctica**: se toca una opción (o se pulsa 1–4) y se ve si era la correcta y por qué, sin tiempo ni puntajes. La barra lleva la cuenta de aciertos.
+- No incluye las notas de quien presenta.
+- Cada diapositiva tiene su dirección (`index.html#12`), útil para enlazar una parte concreta.
+
+Hay que volver a generarla después de cambiar el contenido; si `npm run check` encuentra errores, no se genera.
+
 ## Estructura
 
 ```

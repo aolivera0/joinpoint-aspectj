@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="{{DESCRIPCION}}">
+<title>{{TITULO}}</title>
+<link rel="icon" href="{{ICONO}}" type="image/svg+xml">
+<style>
+{{CSS}}
+html, body { background: #000; overflow: hidden; }
+#app { position: fixed; inset: 0; }
+
+/* Barra de navegación */
+.barra-estatica {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 90;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+  max-width: calc(100% - 20px); padding: 8px 10px; border-radius: 14px;
+  background: rgba(12, 11, 28, 0.88); color: #fff; font: 14px var(--f-body);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35); transition: opacity 0.4s;
+}
+.barra-estatica.oculta { opacity: 0; pointer-events: none; }
+.barra-estatica button, .barra-estatica select {
+  font: 600 14px var(--f-body); color: #fff; background: #322D72; border: 0; border-radius: 8px;
+  padding: 8px 12px; cursor: pointer;
+}
+.barra-estatica button:disabled { opacity: 0.35; cursor: default; }
+.barra-estatica select { max-width: 220px; }
+.barra-estatica .pos { font-family: var(--f-mono); font-variant-numeric: tabular-nums; min-width: 6ch; text-align: center; }
+.barra-estatica .aciertos { font-family: var(--f-mono); color: var(--jp-amber); }
+.barra-estatica .aciertos:empty { display: none; }
+
+/* Modo práctica sobre las escenas del proyector */
+.practica .reloj, .practica .q-meta span:last-child { visibility: hidden; }
+.practica:not(.q-revela) .opcion { cursor: pointer; transition: transform 0.12s, box-shadow 0.12s; }
+.practica:not(.q-revela) .opcion:hover { transform: translateY(-4px); box-shadow: 0 14px 0 rgba(0, 0, 0, 0.25); }
+.practica .opcion:focus-visible { outline: 8px solid var(--jp-amber); outline-offset: 6px; }
+.practica .opcion.mia { outline: 8px solid #fff; outline-offset: 6px; opacity: 1; }
+.veredicto {
+  font-family: var(--f-display); font-weight: 800; font-size: 44px;
+  padding: 10px 28px; border-radius: 99px; background: rgba(255, 255, 255, 0.14);
+}
+.veredicto.ok { background: var(--jp-amber); color: var(--jp-ink); }
+.veredicto.mal { background: rgba(229, 72, 77, 0.25); color: #FFC2C4; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav class="barra-estatica" id="barra" aria-label="Navegación">
+  <button type="button" data-ir="-1" aria-label="Anterior">←</button>
+  <span class="pos"></span>
+  <button type="button" data-ir="1" aria-label="Siguiente">→</button>
+  <select aria-label="Ir a una sección"></select>
+  <span class="aciertos" aria-live="polite"></span>
+  <button type="button" data-completa aria-label="Pantalla completa">⛶</button>
+</nav>
+<noscript><p style="color:#fff;padding:2rem">Esta presentación necesita JavaScript.</p></noscript>
+<script>
+const DECK = {{DATOS}};
+</script>
+<script>
+{{JS}}
+</script>
+</body>
+</html>
