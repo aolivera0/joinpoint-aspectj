@@ -38,7 +38,22 @@ Revisa el contenido de `contenido/` y muestra cada error con archivo y línea.
 npm test
 ```
 
-Corre las pruebas automáticas.
+Corre las pruebas automáticas, incluida una partida completa por sockets contra el servidor real.
+
+## Configuración
+
+| Variable | Para qué | Por defecto |
+|---|---|---|
+| `PORT` | Puerto del servidor | `3000` |
+| `CONTROL_KEY` | Clave para abrir `/control` y descargar los resultados | `joinpoint` en desarrollo; en producción, una al azar que se imprime al arrancar |
+| `DIR_DATOS` | Carpeta donde se guarda la partida | `data/` |
+
+## La partida
+
+- El servidor guarda la partida en `data/estado.json` tras cada cambio. Si se reinicia, sigue donde iba y cada celular vuelve con sus puntos.
+- Si se edita el contenido (cambian diapositivas o preguntas), la partida guardada se descarta y se empieza de cero.
+- Para empezar de cero a propósito: «Reiniciar» en el control, o borrar `data/`.
+- Los resultados para los premios se descargan desde el control como CSV (`/control/resultados.csv`, con la clave en la cabecera `x-clave`).
 
 ## Estructura
 
