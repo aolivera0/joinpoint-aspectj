@@ -1,0 +1,19 @@
+# JoinPoint en Render (plan gratuito). En Render: New → Blueprint → elegir este repositorio.
+# Al crearlo pedirá CONTROL_KEY: la clave para abrir /control. Elijan una fácil de escribir en el celular.
+services:
+  - type: web
+    name: joinpoint
+    runtime: node
+    plan: free
+    region: virginia # la más cercana a Colombia
+    branch: main
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /salud
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "24"
+      - key: CONTROL_KEY
+        sync: false

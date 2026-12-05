@@ -56,6 +56,8 @@ Corre las pruebas automáticas, incluida una partida completa por sockets contra
 | `PORT` | Puerto del servidor | `3000` |
 | `CONTROL_KEY` | Clave para abrir `/control` y descargar los resultados | `joinpoint` en desarrollo; en producción, una al azar que se imprime al arrancar |
 | `DIR_DATOS` | Carpeta donde se guarda la partida | `data/` |
+| `URL_PUBLICA` | Dirección que muestra el QR, si no es la de la petición | la del navegador del proyector (o la IP local si es `localhost`); `npm run tunel` la pone sola |
+| `NODE_ENV` | `production` protege la vista previa con la clave | — (Render y el túnel lo ponen en `production`) |
 
 ## La partida
 
@@ -64,6 +66,49 @@ Corre las pruebas automáticas, incluida una partida completa por sockets contra
 - Si se edita el contenido (cambian diapositivas o preguntas), la partida guardada se descarta y se empieza de cero.
 - Para empezar de cero a propósito: «Reiniciar» en el control, o borrar `data/`.
 - Los resultados para los premios se descargan desde el control como CSV (`/control/resultados.csv`, con la clave en la cabecera `x-clave`).
+
+## Desplegar en Render
+
+La URL principal para la charla. El plan gratuito alcanza.
+
+1. Crear una cuenta en <https://render.com> entrando con GitHub y darle acceso a este repositorio (es privado).
+2. **New → Blueprint**, elegir el repositorio. Render lee `render.yaml` y crea el servicio `joinpoint`.
+3. Cuando pida `CONTROL_KEY`, poner una clave fácil de escribir en el celular y compartirla solo con el grupo.
+4. Al terminar queda en `https://joinpoint-XXXX.onrender.com`. El QR del proyector usa esa dirección sola.
+
+Cada `push` a `main` vuelve a desplegar en uno o dos minutos. Hay que tener en cuenta:
+
+- **Se duerme** tras 15 minutos sin visitas y tarda cerca de un minuto en despertar. El día de la charla, abrir `/pantalla` unos 10 minutos antes y dejarla abierta.
+- **No guarda la partida entre reinicios**: si Render reinicia el servicio (por un despliegue, por ejemplo), la partida vuelve a empezar. **El 9 de diciembre nadie hace `push` mientras se presenta.**
+- Comprobar que aguanta antes de la charla (no lo hagan con público conectado; `--limpiar` deja el lobby vacío al terminar):
+
+```bash
+npm run bots -- 60 --url https://joinpoint-XXXX.onrender.com --partida --clave LACLAVE --limpiar
+```
+
+## Respaldo: la laptop con un túnel
+
+Si Render falla o el salón bloquea algo, el servidor corre en la laptop y Cloudflare le da una URL pública (no hace falta cuenta):
+
+1. Instalar `cloudflared` una vez: Windows `winget install --id Cloudflare.cloudflared`, macOS `brew install cloudflared`, Linux con el paquete de su [página de descargas](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/).
+2. Ejecutar:
+
+```bash
+npm run tunel
+```
+
+Imprime la URL pública, la clave del control (al azar; o la de `CONTROL_KEY` si se define) y dónde abrir cada cosa. El proyector se abre en la laptop (`http://localhost:3000/pantalla`) y su QR ya muestra la URL del túnel, así que el público entra con datos móviles o con cualquier Wi-Fi. La URL cambia cada vez que se arranca.
+
+Si todos están en la misma Wi-Fi que la laptop, ni siquiera hace falta el túnel: `npm start` y el QR muestra la IP local.
+
+## Prueba de carga
+
+```bash
+npm run bots -- 60                 # 60 jugadores simulados; tú lanzas las preguntas desde /control
+npm run bots -- 60 --partida       # además juegan solas todas las preguntas y van al podio
+```
+
+Al terminar (o con Ctrl+C) muestra cuántos entraron, cuánto tardó el servidor en responder y los errores. Opciones: `--url`, `--clave`, `--reiniciar` (borra la partida antes de empezar) y `--limpiar` (al terminar). En la laptop de desarrollo, 150 bots juegan la partida completa sin errores y el servidor responde en menos de 20 ms.
 
 ## Estructura
 
