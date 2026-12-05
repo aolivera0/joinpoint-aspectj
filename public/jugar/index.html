@@ -3,16 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1A1745">
 <title>JoinPoint</title>
 <link rel="icon" href="/comun/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/comun/tokens.css">
-<link rel="stylesheet" href="/comun/marca.css">
+<link rel="stylesheet" href="/jugar.css">
 </head>
-<body class="provisional">
-<main>
-  <div class="marca"><img src="/comun/logo.svg" alt="" width="48" height="48">JoinPoint</div>
-  <span class="rol">Celular del público</span>
-  <p>Aquí se entrará con un apodo para responder. Se construye en la fase 4.</p>
-</main>
+<body>
+<header class="barra-jugador" id="barra" hidden></header>
+<main id="app" aria-live="polite"><p class="cargando">Conectando…</p></main>
+<div class="aviso" id="aviso" role="status" hidden>Sin conexión. Reconectando…</div>
+<div class="toast" id="toast" role="alert" hidden></div>
+<noscript><p class="cargando">Activa JavaScript para jugar.</p></noscript>
+<script src="/socket.io/socket.io.js"></script>
+<script type="module" src="/jugar.js"></script>
 </body>
 </html>

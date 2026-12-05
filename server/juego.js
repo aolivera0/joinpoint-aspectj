@@ -330,13 +330,13 @@ export class Juego {
   /**
    * Un celular entra o vuelve a entrar.
    * Con un token conocido recupera su jugador; si no, crea uno con el apodo.
-   * @returns {{ok: true, jugador: object, reconectado: boolean} | {ok: false, error: string, expulsado?: boolean}}
+   * @returns {{ok: true, jugador: object, reconectado: boolean} | {ok: false, error: string, expulsado?: boolean, jugador?: object}}
    */
   unirse({ apodo, token } = {}) {
     if (token) {
       const j = [...this.jugadores.values()].find((x) => x.token === token);
       if (j) {
-        if (j.expulsado) return { ok: false, error: 'Quien presenta te sacó del juego.', expulsado: true };
+        if (j.expulsado) return { ok: false, error: 'Quien presenta te sacó del juego.', expulsado: true, jugador: j };
         return { ok: true, jugador: j, reconectado: true };
       }
     }
@@ -524,7 +524,9 @@ export class Juego {
         puntos: p.puntos,
         tiempo: p.tiempo,
         enunciado: p.enunciadoTexto,
+        conCodigo: Boolean(p.codigo),
         opciones: p.opciones ? p.opciones.map((o) => o.texto) : null,
+        abreEn: r ? r.lanzadaEn + p.lecturaSeg * 1000 : null,
         abiertaEn: p.abiertaEn,
         cierraEn: p.cierraEn,
         miRespuesta: r?.respuestas[j.id]?.opcion ?? null,

@@ -196,16 +196,23 @@ io.on('connection', (socket) => {
 
   socket.on('unirse', (msg, ack) => {
     const r = juego.unirse({ apodo: msg?.apodo, token: msg?.token });
-    if (!r.ok) return responder(ack, r);
-    const anterior = socket.data.jugadorId;
-    if (anterior !== r.jugador.id) {
-      if (anterior) juego.conexion(anterior, false);
-      socket.data.jugadorId = r.jugador.id;
-      juego.conexion(r.jugador.id, true);
+    // Un expulsado queda asociado igual: así se entera si lo readmiten.
+    if (r.jugador) asociar(r.jugador.id);
+    if (!r.ok) {
+      responder(ack, { ok: false, error: r.error, expulsado: r.expulsado });
+    } else {
+      responder(ack, { ok: true, token: r.jugador.token, jugadorId: r.jugador.id, apodo: r.jugador.apodo });
     }
-    responder(ack, { ok: true, token: r.jugador.token, jugadorId: r.jugador.id, apodo: r.jugador.apodo });
-    socket.emit('estado', juego.vistaJugador(r.jugador.id));
+    if (r.jugador) socket.emit('estado', juego.vistaJugador(r.jugador.id));
   });
+
+  function asociar(jugadorId) {
+    const anterior = socket.data.jugadorId;
+    if (anterior === jugadorId) return;
+    if (anterior) juego.conexion(anterior, false);
+    socket.data.jugadorId = jugadorId;
+    juego.conexion(jugadorId, true);
+  }
 
   socket.on('responder', (msg, ack) => {
     if (!socket.data.jugadorId) return responder(ack, { ok: false, error: 'Primero entra con un apodo.' });

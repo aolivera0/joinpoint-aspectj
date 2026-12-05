@@ -51,6 +51,7 @@ Corre las pruebas automáticas, incluida una partida completa por sockets contra
 ## La partida
 
 - El servidor guarda la partida en `data/estado.json` tras cada cambio. Si se reinicia, sigue donde iba y cada celular vuelve con sus puntos.
+- Cada celular guarda su sesión en el navegador: si alguien recarga la página, se queda sin señal o cierra la pestaña y vuelve a abrirla, regresa con el mismo apodo y sus puntos. Si se le expulsa y luego se le readmite, su celular se entera solo.
 - Si se edita el contenido (cambian diapositivas o preguntas), la partida guardada se descarta y se empieza de cero.
 - Para empezar de cero a propósito: «Reiniciar» en el control, o borrar `data/`.
 - Los resultados para los premios se descargan desde el control como CSV (`/control/resultados.csv`, con la clave en la cabecera `x-clave`).

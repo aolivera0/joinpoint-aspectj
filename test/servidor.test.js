@@ -123,3 +123,25 @@ test('partida por sockets: unirse, responder, revelar, CSV y recuperación', asy
   assert.equal(v.yo.puntos, fin.yo.puntos);
   assert.equal(v.fase, 'revelacion');
 });
+
+test('un expulsado que vuelve a entrar se entera si lo readmiten', async () => {
+  const control = conectar({ rol: 'control', clave: CLAVE });
+  await esperar(control, (v) => v.jugadores);
+  const caro = conectar({ rol: 'jugador' });
+  const rc = await emitir(caro, 'unirse', { apodo: 'Caro' });
+  assert.ok(rc.ok, rc.error);
+  assert.ok((await emitir(control, 'accion', { tipo: 'expulsar', datos: { jugadorId: rc.jugadorId } })).ok);
+  await esperar(caro, (v) => v.yo?.expulsado);
+
+  // Recarga la página: el token se rechaza, pero el celular sigue recibiendo su estado.
+  caro.close();
+  const caro2 = conectar({ rol: 'jugador' });
+  const r = await emitir(caro2, 'unirse', { token: rc.token });
+  assert.equal(r.ok, false);
+  assert.equal(r.expulsado, true);
+  assert.equal(r.token, undefined);
+  await esperar(caro2, (v) => v.yo?.expulsado === true);
+  assert.ok((await emitir(control, 'accion', { tipo: 'readmitir', datos: { jugadorId: rc.jugadorId } })).ok);
+  await esperar(caro2, (v) => v.yo && !v.yo.expulsado);
+  assert.equal((await emitir(caro2, 'unirse', { token: rc.token })).ok, true);
+});
