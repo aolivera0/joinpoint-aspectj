@@ -1,0 +1,31 @@
+{
+  "name": "joinpoint",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Presentación en vivo con preguntas para el Tutorial AspectJ",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch-path=server --watch-path=contenido server/index.js",
+    "check": "node scripts/check.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible": "^5.3.0",
+    "@fontsource/bricolage-grotesque": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "express": "^5.3.0",
+    "gray-matter": "^4.0.3",
+    "highlight.js": "^11.12.0",
+    "js-yaml": "^4.3.2",
+    "markdown-it": "^14.3.3",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
+  }
+}

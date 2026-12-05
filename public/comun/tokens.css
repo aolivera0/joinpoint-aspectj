@@ -1,0 +1,60 @@
+/* JoinPoint · tokens de diseño compartidos por pantalla, celular y control.
+   La paleta es fija (no depende del tema del sistema): son pantallas de juego. */
+
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 500; font-display: swap; src: url("/fuentes/bricolage/bricolage-grotesque-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 700; font-display: swap; src: url("/fuentes/bricolage/bricolage-grotesque-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 800; font-display: swap; src: url("/fuentes/bricolage/bricolage-grotesque-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap; src: url("/fuentes/atkinson/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-style: italic; font-display: swap; src: url("/fuentes/atkinson/atkinson-hyperlegible-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap; src: url("/fuentes/atkinson/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: swap; src: url("/fuentes/jetbrains/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 600; font-display: swap; src: url("/fuentes/jetbrains/jetbrains-mono-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  /* Modo juego */
+  --jp-indigo: #1A1745;
+  --jp-indigo-2: #25215C;
+  --jp-indigo-3: #322D72;
+  /* Modo clase */
+  --jp-paper: #F2F3F7;
+  --jp-ink: #15142B;
+  --jp-ink-soft: #5C5E79;
+  --jp-line: #D9DBE7;
+  /* El hilo: todo lo que AspectJ añade a Java */
+  --jp-amber: #F2A900;
+  --jp-white: #FFFFFF;
+  --jp-danger: #E5484D;
+
+  /* Opciones: posición fija, color + forma */
+  --o1: #E5484D; /* círculo,   arriba izquierda */
+  --o2: #3E63DD; /* triángulo, arriba derecha   */
+  --o3: #0D8A7B; /* cuadrado,  abajo izquierda  */
+  --o4: #8E4EC6; /* cruz,      abajo derecha    */
+
+  /* Resaltado de código (sobre fondo --jp-ink) */
+  --tk-text: #E6E6F2;
+  --tk-java: #8FB3FF;
+  --tk-aspectj: var(--jp-amber);
+  --tk-str: #7EE0B5;
+  --tk-num: #F7A8C4;
+  --tk-com: #8A89A8;
+
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Menlo, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { font-family: var(--f-body); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 3px solid var(--jp-amber); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+/* Resaltado de AspectJ generado por el servidor (highlight.js) */
+.hljs-keyword, .hljs-literal { color: var(--tk-java); }
+.hljs-aspectj { color: var(--tk-aspectj); font-weight: 600; }
+.hljs-string { color: var(--tk-str); }
+.hljs-number { color: var(--tk-num); }
+.hljs-comment { color: var(--tk-com); font-style: italic; }
+.hljs-meta { color: var(--tk-com); }
+.hljs-type, .hljs-title.class_ { color: #FFFFFF; }
