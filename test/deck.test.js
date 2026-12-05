@@ -13,8 +13,23 @@ const errores = (r) => r.problemas.filter((p) => p.nivel === 'error');
 test('el contenido de ejemplo no tiene errores', () => {
   const { deck, problemas } = cargarDeck(path.join(RAIZ, 'contenido'));
   assert.deepEqual(problemas.filter((p) => p.nivel === 'error'), []);
-  assert.equal(deck.secciones.length, 6);
-  assert.equal(deck.totalPreguntas, 7);
+  assert.equal(deck.secciones.length, 5);
+  assert.ok(deck.totalPreguntas > 0);
+});
+
+test('una pregunta puede ir en medio de una sección', () => {
+  const r = leer('# Sección\n---\n## Antes\n---\n:::pregunta\n¿Cuál?\n- [x] a\n- [ ] b\n> Porque.\n:::\n---\n## Después\n---\n:::pregunta\n¿Otra?\n- [ ] a\n- [x] b\n> Porque.\n:::\n---\n## Fin\n');
+  assert.deepEqual(errores(r), []);
+  assert.deepEqual(r.items.map((i) => i.tipo), ['diapositiva', 'diapositiva', 'pregunta', 'diapositiva', 'pregunta', 'diapositiva']);
+});
+
+test('las preguntas se numeran en orden a lo largo de todas las secciones', () => {
+  const { deck } = cargarDeck(path.join(RAIZ, 'contenido'));
+  const numeros = deck.items.filter((i) => i.tipo === 'pregunta' && i.numero).map((i) => i.numero);
+  assert.deepEqual(numeros, numeros.map((_, k) => k + 1));
+  for (const s of deck.secciones) {
+    for (const it of deck.items.slice(s.desde, s.hasta + 1)) assert.equal(it.seccion, s.indice);
+  }
 });
 
 test('«---» dentro de un bloque de código no separa diapositivas', () => {

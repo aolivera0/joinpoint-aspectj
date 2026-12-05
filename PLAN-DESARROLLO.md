@@ -30,7 +30,7 @@ El diseño visual está en [`docs/diseno.html`](docs/diseno.html); este document
 joinpoint-aspectj/
   contenido/
     deck.yml
-    00-apertura.md ... 05-ejemplos.md   ← un archivo por integrante
+    01-primeros-pasos.md ... 05-ejemplos-avanzados.md   ← un archivo por integrante
     img/
   server/
     index.js        Express + Socket.IO, rutas

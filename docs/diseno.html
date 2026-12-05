@@ -716,12 +716,11 @@ si es incorrecta o no respondió:  0 puntos y la racha vuelve a cero</div>
 <pre class="doc"><span class="c"># Estructura de la carpeta</span>
 contenido/
   deck.yml
-  00-apertura.md
-  01-primeros-pasos.md     <span class="c">← Integrante 1</span>
-  02-pointcuts.md          <span class="c">← Integrante 2</span>
-  03-advice.md             <span class="c">← Integrante 3</span>
-  04-particularidades.md   <span class="c">← Integrante 4</span>
-  05-ejemplos.md           <span class="c">← Integrante 5</span>
+  01-primeros-pasos.md        <span class="c">← Integrante 1</span>
+  02-especificacion.md        <span class="c">← Integrante 2</span>
+  03-ejemplos-basicos.md      <span class="c">← Integrante 3</span>
+  04-ejemplos-intermedios.md  <span class="c">← Integrante 4</span>
+  05-ejemplos-avanzados.md    <span class="c">← Integrante 5</span>
   img/
 </pre>
 <pre class="doc"><span class="c"># deck.yml</span>
@@ -730,27 +729,26 @@ curso: Lenguajes de Programación
 fecha: 2026-12-09
 duracion_min: 40
 secciones:
-  - 00-apertura.md
   - 01-primeros-pasos.md
-  - 02-pointcuts.md
-  - 03-advice.md
-  - 04-particularidades.md
-  - 05-ejemplos.md
+  - 02-especificacion.md
+  - 03-ejemplos-basicos.md
+  - 04-ejemplos-intermedios.md
+  - 05-ejemplos-avanzados.md
 juego:
   tiempo_por_defecto: 20
   lectura_seg: 4
 </pre>
   </div>
 
-<pre class="doc"><span class="c"># 02-pointcuts.md</span>
+<pre class="doc"><span class="c"># 02-especificacion.md</span>
 <span class="h">---
-seccion: Join points y pointcuts
+seccion: Breve especificación del lenguaje y particularidades
 presenta: Integrante 2
-minutos: 7
+minutos: 9
 ---</span>
 
 <span class="h">&lt;!-- layout: seccion --&gt;</span>
-# Join points y pointcuts
+# Breve especificación del lenguaje y particularidades
 
 ---
 
@@ -838,18 +836,16 @@ pointcut p(): ______(* Cuenta.retirar(..));
     <table>
       <thead><tr><th>Bloque</th><th>Presenta</th><th>Contenido</th><th style="text-align:right">Preg.</th><th style="text-align:right">Min</th></tr></thead>
       <tbody>
-        <tr><td>Apertura</td><td>Integrante 1</td><td>Lobby proyectado mientras la gente entra. Problema de los <em>concerns</em> transversales: logging repetido en 20 clases. Pregunta de calentamiento.</td><td class="num">0 + 1</td><td class="num">3</td></tr>
-        <tr><td>Primeros pasos</td><td>Integrante 1</td><td>Instalar <code>ajc</code>, Maven con el plugin de AspectJ, IntelliJ o Eclipse AJDT. El primer aspecto: «Hola» antes de cada método.</td><td class="num">1</td><td class="num">6</td></tr>
-        <tr><td>Join points y pointcuts</td><td>Integrante 2</td><td><code>call</code>, <code>execution</code>, <code>within</code>, <code>this</code>, <code>target</code>, <code>args</code>; comodines <code>*</code>, <code>..</code>, <code>+</code>; composición con <code>&amp;&amp;</code>, <code>||</code>, <code>!</code>.</td><td class="num">2</td><td class="num">7</td></tr>
-        <tr><td>Advice</td><td>Integrante 3</td><td><code>before</code>, <code>after returning</code>, <code>after throwing</code>, <code>around</code> con <code>proceed()</code>; <code>thisJoinPoint</code>.</td><td class="num">2</td><td class="num">7</td></tr>
-        <tr><td>Particularidades</td><td>Integrante 4</td><td>Declaraciones inter-tipo, <code>declare parents</code>, <code>declare error</code>, precedencia entre aspectos, tejido en compilación, post-compilación y carga.</td><td class="num">1</td><td class="num">6</td></tr>
-        <tr><td>Ejemplos</td><td>Integrante 5</td><td>Medir tiempos, caché con <code>around</code>, control de acceso, <code>cflow</code> para evitar recursión del propio aspecto. Pregunta final doble.</td><td class="num">1</td><td class="num">6</td></tr>
-        <tr><td>Cierre</td><td>Integrante 5</td><td>Podio y premios, enlace al tutorial publicado, referencias.</td><td class="num">0</td><td class="num">3</td></tr>
+        <tr><td>Primeros pasos</td><td>Integrante 1</td><td>Lobby y pregunta de calentamiento mientras la gente entra. El problema de los <em>concerns</em> transversales, qué es AspectJ, instalación de <code>ajc</code> y el primer aspecto.</td><td class="num">1 + 1</td><td class="num">7</td></tr>
+        <tr><td>Especificación y particularidades</td><td>Integrante 2</td><td>Join points, pointcuts (<code>call</code>, <code>execution</code>, comodines), los cinco tipos de advice, declaraciones inter-tipo y los tres momentos de tejido.</td><td class="num">2</td><td class="num">9</td></tr>
+        <tr><td>Ejemplos básicos</td><td>Integrante 3</td><td>Bitácora con y sin aspectos, validar argumentos con <code>before</code> y <code>args</code>, <code>thisJoinPoint</code>.</td><td class="num">1</td><td class="num">6</td></tr>
+        <tr><td>Ejemplos intermedios</td><td>Integrante 4</td><td>Medir tiempos y caché con <code>around</code> y <code>proceed()</code>, reglas de arquitectura con <code>declare error</code>.</td><td class="num">1</td><td class="num">7</td></tr>
+        <tr><td>Ejemplos avanzados</td><td>Integrante 5</td><td><code>cflow</code> y <code>cflowbelow</code>, <code>declare precedence</code>, tejido al cargar con <code>aop.xml</code>. Pregunta final doble, podio y referencias.</td><td class="num">2</td><td class="num">7</td></tr>
       </tbody>
-      <tfoot><tr><td colspan="3">Total</td><td class="num">7 + 1</td><td class="num">38</td></tr></tfoot>
+      <tfoot><tr><td colspan="3">Total</td><td class="num">7 + 1</td><td class="num">36</td></tr></tfoot>
     </table>
   </div>
-  <p class="note">Quedan 2 minutos de margen sobre los 40. Si el ensayo da más largo, se recorta contenido, no preguntas: son lo que el público recuerda.</p>
+  <p class="note">Las preguntas pueden ir en cualquier punto de cada sección. Quedan 4 minutos de margen sobre los 40. Si el ensayo da más largo, se recorta contenido, no preguntas: son lo que el público recuerda.</p>
 </section>
 
 <!-- 9 -->

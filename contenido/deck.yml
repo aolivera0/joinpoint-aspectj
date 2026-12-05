@@ -12,12 +12,11 @@ integrantes:
   - Integrante 5
 duracion_min: 40
 secciones:
-  - 00-apertura.md
   - 01-primeros-pasos.md
-  - 02-pointcuts.md
-  - 03-advice.md
-  - 04-particularidades.md
-  - 05-ejemplos.md
+  - 02-especificacion.md
+  - 03-ejemplos-basicos.md
+  - 04-ejemplos-intermedios.md
+  - 05-ejemplos-avanzados.md
 juego:
   tiempo_por_defecto: 20   # segundos para responder si la pregunta no dice otra cosa
   lectura_seg: 4           # segundos para leer el enunciado antes de ver las opciones

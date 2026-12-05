@@ -4,12 +4,11 @@ Cada integrante edita **un archivo** en `contenido/`. Los archivos que hay ahora
 
 | Archivo | Sección | Presenta |
 |---|---|---|
-| `00-apertura.md` | Apertura y calentamiento | Integrante 1 |
-| `01-primeros-pasos.md` | Primeros pasos | Integrante 1 |
-| `02-pointcuts.md` | Join points y pointcuts | Integrante 2 |
-| `03-advice.md` | Advice | Integrante 3 |
-| `04-particularidades.md` | Particularidades | Integrante 4 |
-| `05-ejemplos.md` | Ejemplos y cierre | Integrante 5 |
+| `01-primeros-pasos.md` | Primeros pasos (incluye la portada y el calentamiento) | Integrante 1 |
+| `02-especificacion.md` | Breve especificación del lenguaje y particularidades | Integrante 2 |
+| `03-ejemplos-basicos.md` | Ejemplos básicos | Integrante 3 |
+| `04-ejemplos-intermedios.md` | Ejemplos intermedios | Integrante 4 |
+| `05-ejemplos-avanzados.md` | Ejemplos avanzados (incluye el cierre) | Integrante 5 |
 
 El orden de las secciones y los datos generales (título, integrantes, fecha) están en `contenido/deck.yml`.
 
@@ -22,7 +21,7 @@ npm run check
 Muestra cada problema con archivo y línea, por ejemplo:
 
 ```
-contenido/02-pointcuts.md:59  error  La opción «…» tiene 44 caracteres; el máximo es 40.
+contenido/02-especificacion.md:41  error  La opción «…» tiene 44 caracteres; el máximo es 40.
 ```
 
 Un **error** hay que corregirlo: la diapositiva no se vería bien. Un **aviso** es una sugerencia.
@@ -117,6 +116,8 @@ public aspect Saludo {
 Aquí, primero se ilumina la línea 1, luego la 2 y la 3, y al final de la 4 a la 6. Se pueden listar líneas sueltas: `{2,5|7}`.
 
 ## Preguntas
+
+Una pregunta es una diapositiva más: puede ir **en cualquier punto de la sección**, justo después de explicar lo que pregunta, y una sección puede tener las que quiera. Cuando quien presenta llega a ella, el control ofrece lanzarla; al terminar, la presentación sigue con la diapositiva siguiente.
 
 Cada pregunta va sola en su diapositiva, entre `:::pregunta` y `:::`.
 
