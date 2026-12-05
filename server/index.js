@@ -1,11 +1,13 @@
 // JoinPoint · servidor HTTP + Socket.IO
 import fs from 'node:fs';
 import http from 'node:http';
+import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { Server } from 'socket.io';
+import QRCode from 'qrcode';
 import { cargarDeck } from './deck.js';
 import { Juego } from './juego.js';
 
@@ -15,6 +17,8 @@ const DIR_CONTENIDO = path.join(RAIZ, 'contenido');
 const DIR_DATOS = process.env.DIR_DATOS || path.join(RAIZ, 'data');
 const ARCHIVO_ESTADO = path.join(DIR_DATOS, 'estado.json');
 const PRODUCCION = process.env.NODE_ENV === 'production';
+const URL_PUBLICA = process.env.URL_PUBLICA || null;
+const INICIO = Date.now(); // cambia en cada arranque: la vista previa lo usa para recargar
 
 // Clave del control. En desarrollo hay una fija para no tener que copiarla en cada reinicio.
 let CLAVE_CONTROL = process.env.CONTROL_KEY;
@@ -65,6 +69,7 @@ function guardarAhora() {
 // ---------------------------------------------------------------- HTTP
 
 const app = express();
+app.set('trust proxy', true); // Render pone el servidor detrás de un proxy HTTPS
 const servidor = http.createServer(app);
 const io = new Server(servidor, { maxHttpBufferSize: 16 * 1024 });
 
@@ -78,6 +83,41 @@ app.use('/fuentes/jetbrains', estatico('node_modules/@fontsource/jetbrains-mono/
 app.use('/comun', estatico('public/comun'));
 app.use('/contenido/img', estatico('contenido/img'));
 app.get('/salud', (_req, res) => res.type('text').send('ok'));
+
+/** IP de la red local, para que el QR sirva a los celulares cuando se prueba en la laptop. */
+function ipLocal() {
+  for (const lista of Object.values(os.networkInterfaces())) {
+    for (const d of lista || []) if (d.family === 'IPv4' && !d.internal) return d.address;
+  }
+  return null;
+}
+
+/** URL a la que entra el público: URL_PUBLICA, o la de esta petición (con la IP local si es localhost). */
+function urlUnion(req) {
+  if (URL_PUBLICA) return URL_PUBLICA.replace(/\/?$/, '/');
+  let host = req.get('host') || `localhost:${PUERTO}`;
+  if (/^(localhost|127\.|\[::1\])/.test(host)) {
+    const ip = ipLocal();
+    if (ip) host = host.replace(/^(localhost|127\.[\d.]+|\[::1\])/, ip);
+  }
+  return `${req.protocol}://${host}/`;
+}
+
+const qrCache = new Map();
+app.get('/api/union', async (req, res) => {
+  const url = urlUnion(req);
+  if (!qrCache.has(url)) {
+    qrCache.set(url, await QRCode.toString(url, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#15142B', light: '#FFFFFF' } }));
+  }
+  res.json({ url, urlCorta: url.replace(/^https?:\/\//, '').replace(/\/$/, ''), qr: qrCache.get(url) });
+});
+
+// Vista previa del contenido (incluye respuestas): libre en desarrollo, con clave en producción.
+app.get('/api/previa', (req, res) => {
+  if (PRODUCCION && !claveValida(req.get('x-clave'))) return res.status(403).json({ error: 'La vista previa necesita la clave del control.' });
+  res.json({ inicio: INICIO, deck, problemas });
+});
+app.get('/api/version', (_req, res) => res.json({ inicio: INICIO }));
 
 // Resultados para los premios. La clave va en una cabecera, no en la URL.
 app.get('/control/resultados.csv', (req, res) => {

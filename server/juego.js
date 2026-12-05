@@ -244,7 +244,9 @@ export class Juego {
     r.cerrada = true;
     r.distribucion = it.opciones.map(() => 0);
     const T = it.tiempo * 1000;
-    this.posicionesPrevias = this._posiciones();
+    // Antes de la primera pregunta con puntos el orden es arbitrario: no hay movimiento que mostrar.
+    const hayPuntos = [...this.jugadores.values()].some((j) => j.puntos > 0);
+    this.posicionesPrevias = hayPuntos ? this._posiciones() : {};
 
     for (const j of this.jugadores.values()) {
       if (j.expulsado) continue;
@@ -422,7 +424,7 @@ export class Juego {
       apodo: j.apodo,
       puntos: j.puntos,
       aciertos: j.aciertos,
-      movimiento: this.posicionesPrevias[j.id] ? this.posicionesPrevias[j.id] - (i + 1) : 0,
+      movimiento: this.posicionesPrevias[j.id] ? this.posicionesPrevias[j.id] - (i + 1) : null,
     }));
   }
 

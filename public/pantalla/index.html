@@ -6,13 +6,31 @@
 <title>JoinPoint · Pantalla</title>
 <link rel="icon" href="/comun/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/comun/tokens.css">
-<link rel="stylesheet" href="/comun/marca.css">
+<link rel="stylesheet" href="/comun/escenario.css">
+<style>
+  html, body { background: #000; overflow: hidden; }
+  #app { position: fixed; inset: 0; }
+  .ayuda-pantalla {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 90;
+    background: rgba(12, 11, 28, 0.85); color: #fff; font: 15px var(--f-body);
+    padding: 10px 18px; border-radius: 99px; transition: opacity 0.6s;
+  }
+  .ayuda-pantalla.oculta { opacity: 0; pointer-events: none; }
+  .previa-info {
+    position: fixed; left: 12px; bottom: 12px; z-index: 90; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+    max-width: calc(100% - 24px);
+    background: rgba(12, 11, 28, 0.88); color: #fff; font: 13px var(--f-mono);
+    padding: 8px 12px; border-radius: 10px;
+  }
+  .previa-info b { color: var(--jp-amber); font-weight: 600; }
+  .previa-info .errores { color: #FF8A8E; }
+  .previa-info button { font: inherit; color: inherit; background: #322D72; border: 0; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+</style>
 </head>
-<body class="provisional">
-<main>
-  <div class="marca"><img src="/comun/logo.svg" alt="" width="48" height="48">JoinPoint</div>
-  <span class="rol">Pantalla del proyector</span>
-  <p>Aquí se verán las diapositivas, las preguntas y el ranking. Se construye en la fase 3.</p>
-</main>
+<body>
+<div id="app"></div>
+<p class="ayuda-pantalla" id="ayuda">Haz clic o pulsa F para pantalla completa</p>
+<script src="/socket.io/socket.io.js"></script>
+<script type="module" src="/pantalla/pantalla.js"></script>
 </body>
 </html>

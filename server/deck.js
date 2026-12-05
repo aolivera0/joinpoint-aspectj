@@ -76,6 +76,7 @@ export function leerInfoBloque(info = '') {
 
 function htmlBloque(codigo, lenguaje, pasos = []) {
   const lineas = colorear(codigo, lenguaje)
+    .map((l) => (lenguaje === 'salida' && l.startsWith('$ ') ? `<span class="prompt">$</span>${l.slice(1)}` : l))
     .map((l, i) => `<span class="ln" data-n="${i + 1}">${l || ' '}</span>`)
     .join('');
   const clase = lenguaje === 'salida' ? 'bloque-codigo salida' : 'bloque-codigo';

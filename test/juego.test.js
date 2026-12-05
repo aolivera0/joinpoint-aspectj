@@ -228,6 +228,22 @@ test('pregunta sin puntos y pregunta doble', () => {
   assert.equal(beto.racha, 0);
 });
 
+test('el ranking no muestra movimiento hasta que hay puntos previos', () => {
+  const { juego, reloj } = nuevoJuego();
+  const beto = unir(juego, 'Beto');
+  const ana = unir(juego, 'Ana');
+  abrirP1(juego, reloj);
+  juego.responder(ana.id, { preguntaId: 'p1', opcion: 1 });
+  juego.responder(beto.id, { preguntaId: 'p1', opcion: 0 });
+  assert.deepEqual(juego._top(2).map((j) => [j.apodo, j.movimiento]), [['Ana', null], ['Beto', null]]);
+  juego.accion('ir', { indice: 4 }); // p3 (doble)
+  juego.accion('lanzar');
+  reloj.avanzar(4000);
+  juego.responder(ana.id, { preguntaId: 'p3', opcion: 1 });
+  juego.responder(beto.id, { preguntaId: 'p3', opcion: 0 });
+  assert.deepEqual(juego._top(2).map((j) => [j.apodo, j.movimiento]), [['Beto', 1], ['Ana', -1]]);
+});
+
 // ---------------------------------------------------------------- vistas
 
 test('la respuesta correcta no sale antes de revelarla', () => {
