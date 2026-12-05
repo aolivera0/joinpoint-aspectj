@@ -548,6 +548,8 @@ export class Juego {
     const ahora = this.ahora();
     v.rol = 'control';
     v.faseAntes = this.faseAntes;
+    v.seccionEnCurso = this.seccionActual; // la sección cuyo reloj corre ahora (null en lobby y podio)
+    v.duracionMin = this.deck.duracionMin ?? null;
     v.actual = it;
     v.siguiente = this.deck.items[this.indice + 1] ?? null;
     if (it?.tipo === 'pregunta') {

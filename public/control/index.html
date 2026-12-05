@@ -3,16 +3,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12102E">
+<meta name="robots" content="noindex">
 <title>JoinPoint · Control</title>
 <link rel="icon" href="/comun/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/comun/tokens.css">
-<link rel="stylesheet" href="/comun/marca.css">
+<link rel="stylesheet" href="/comun/escenario.css">
+<link rel="stylesheet" href="/control/control.css">
 </head>
-<body class="provisional">
-<main>
-  <div class="marca"><img src="/comun/logo.svg" alt="" width="48" height="48">JoinPoint</div>
-  <span class="rol">Control del presentador</span>
-  <p>Aquí estarán las notas, el cronómetro y los botones para avanzar. Se construye en la fase 5.</p>
-</main>
+<body>
+
+<form class="acceso" id="acceso" hidden>
+  <div class="marca-c"><img src="/comun/logo.svg" alt="" width="36" height="36"><span>JoinPoint</span><small>Control</small></div>
+  <label for="clave">Clave del control</label>
+  <input id="clave" type="password" autocomplete="current-password" required autofocus>
+  <p class="error" id="error-clave" role="alert"></p>
+  <button type="submit" class="b principal">Entrar</button>
+</form>
+
+<div class="control" id="control" hidden>
+  <header class="cabecera">
+    <div class="marca-c"><img src="/comun/logo.svg" alt="" width="28" height="28"><span>JoinPoint</span><small>Control</small></div>
+    <span class="fase" id="fase"></span>
+    <span class="conectados-c" id="cuenta"></span>
+    <span class="reloj-total" id="reloj-total" title="Tiempo total de la charla"></span>
+    <a class="b chico" href="/pantalla/" target="_blank" rel="noopener">Abrir pantalla ↗</a>
+  </header>
+
+  <main class="tablero">
+    <section class="c-col col-ahora" aria-label="Lo que se proyecta">
+      <div class="seccion-actual" id="seccion-actual"></div>
+      <div class="marco-previa"><div class="previa" id="previa"></div></div>
+      <div id="panel-pregunta"></div>
+      <div class="siguiente" id="siguiente"></div>
+    </section>
+
+    <section class="c-col col-notas" aria-label="Notas">
+      <h2>Notas</h2>
+      <div class="notas" id="notas"></div>
+    </section>
+
+    <aside class="c-col col-lateral">
+      <details open>
+        <summary>Tiempo por sección</summary>
+        <ol class="tiempos" id="tiempos"></ol>
+      </details>
+      <details open>
+        <summary>Jugadores <span id="n-jugadores"></span></summary>
+        <input class="buscar" id="buscar" type="search" placeholder="Buscar apodo" aria-label="Buscar apodo">
+        <ul class="jugadores" id="jugadores"></ul>
+      </details>
+      <details>
+        <summary>Ir a una diapositiva</summary>
+        <ol class="indice" id="indice"></ol>
+      </details>
+      <details>
+        <summary>Más</summary>
+        <div class="mas">
+          <button type="button" class="b" data-accion="lobby">Mostrar el QR (lobby)</button>
+          <button type="button" class="b" data-accion="podio">Ir al podio</button>
+          <button type="button" class="b" id="b-csv">Descargar resultados (CSV)</button>
+          <button type="button" class="b peligro" id="b-reiniciar">Reiniciar partida…</button>
+          <button type="button" class="b" id="b-salir">Cerrar sesión del control</button>
+        </div>
+      </details>
+    </aside>
+  </main>
+
+  <footer class="mando">
+    <button type="button" class="b" id="b-anterior" title="Flecha izquierda">← Anterior</button>
+    <button type="button" class="b" id="b-ranking" title="Tecla R">Ranking</button>
+    <button type="button" class="b principal" id="b-principal" title="Flecha derecha o espacio">Siguiente →</button>
+  </footer>
+</div>
+
+<dialog id="d-reiniciar" class="dialogo">
+  <form method="dialog">
+    <h2>¿Reiniciar la partida?</h2>
+    <p>Se borran todos los jugadores, sus puntos y las respuestas. Los celulares tendrán que volver a entrar. No se puede deshacer.</p>
+    <p class="nota">Si necesitas los resultados, descarga antes el CSV.</p>
+    <div class="botones">
+      <button value="no" class="b" autofocus>Cancelar</button>
+      <button value="si" class="b peligro">Sí, reiniciar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="d-renombrar" class="dialogo">
+  <form method="dialog">
+    <h2>Cambiar apodo</h2>
+    <label for="nuevo-apodo">Nuevo apodo para <b id="apodo-actual"></b></label>
+    <input id="nuevo-apodo" maxlength="16" autocomplete="off">
+    <p class="error" id="error-apodo" role="alert"></p>
+    <div class="botones">
+      <button value="no" class="b" formnovalidate>Cancelar</button>
+      <button value="si" class="b principal">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="alert" hidden></div>
+<div class="aviso" id="aviso" role="status" hidden>Sin conexión con el servidor. Reconectando…</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script type="module" src="/control/control.js"></script>
 </body>
 </html>

@@ -431,3 +431,14 @@ test('partida completa con el contenido real y 40 jugadores', () => {
   const sinResponder = jugadores[39];
   assert.equal(sinResponder.puntos, 0);
 });
+
+test('el control sabe qué reloj de sección corre', () => {
+  const { juego } = nuevoJuego();
+  assert.equal(juego.vistaControl().seccionEnCurso, null); // lobby
+  juego.accion('siguiente');
+  assert.equal(juego.vistaControl().seccionEnCurso, 0);
+  juego.accion('ir', { indice: 2 });
+  assert.equal(juego.vistaControl().seccionEnCurso, 1);
+  juego.accion('podio');
+  assert.equal(juego.vistaControl().seccionEnCurso, null);
+});

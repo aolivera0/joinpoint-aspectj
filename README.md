@@ -28,6 +28,15 @@ Arranca el servidor en <http://localhost:3000> y lo reinicia al guardar cambios 
 | `/pantalla` | Proyector |
 | `/control` | Quien presenta |
 
+### El control
+
+Se abre en `/control` con la clave (`CONTROL_KEY`). Funciona en computador y en celular, así que cada integrante puede llevar su sección desde su teléfono; varios controles abiertos a la vez ven lo mismo.
+
+- Botón grande: hace lo que toca según el momento (siguiente, lanzar pregunta, cerrar pregunta, continuar).
+- Teclado: `→`, espacio o AvPág avanzan; `←` o RePág retroceden; `R` muestra u oculta el ranking. Los presentadores inalámbricos funcionan porque envían AvPág y RePág.
+- Muestra lo que se proyecta, lo que viene después, las notas, la respuesta correcta con los votos en vivo y un cronómetro por sección (ámbar al acercarse al tiempo, rojo al pasarse).
+- Jugadores: renombrar, expulsar y readmitir. En «Más»: volver al QR, ir al podio, descargar el CSV y reiniciar la partida (pide confirmación).
+
 ```bash
 npm run check
 ```
