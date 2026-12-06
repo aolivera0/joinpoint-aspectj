@@ -1,0 +1,2 @@
+Operación: call(void Cuenta.transferir(Cuenta, int))
+Operación: call(void Cuenta.retirar(int))

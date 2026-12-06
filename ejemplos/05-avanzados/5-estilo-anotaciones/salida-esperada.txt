@@ -1,0 +1,3 @@
+intento 1 falló: red caída
+intento 2 falló: red caída
+  cobrados 80000

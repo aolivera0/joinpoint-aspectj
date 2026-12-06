@@ -1,0 +1,9 @@
+abre transacción
+revierte
+intento 1 falló: red caída
+abre transacción
+revierte
+intento 2 falló: red caída
+abre transacción
+  cobrados 80000
+confirma

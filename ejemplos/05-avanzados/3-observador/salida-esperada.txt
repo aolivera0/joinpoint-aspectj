@@ -1,0 +1,3 @@
+pantalla: saldo 100
+pantalla: saldo -50
+alerta: sobregiro
