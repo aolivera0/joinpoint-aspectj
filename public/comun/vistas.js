@@ -19,7 +19,7 @@ export function construirVistas(deck) {
       for (let paso = 0; paso < it.pasos; paso++) vistas.push({ ...base, fase: 'diapositiva', item: it, paso });
     } else {
       const p = {
-        id: it.id, numero: it.numero, total: deck.totalPreguntas, puntos: it.puntos, tiempo: it.tiempo,
+        id: it.id, numero: it.numero, total: deck.totalPreguntas, puntos: it.puntos, diseno: it.diseno, tiempo: it.tiempo,
         lecturaSeg: deck.juego.lecturaSeg, enunciado: it.enunciado, codigo: it.codigo, opciones: it.opciones,
         abiertaEn: null, cierraEn: null, correcta: null, explicacion: null, distribucion: null,
       };

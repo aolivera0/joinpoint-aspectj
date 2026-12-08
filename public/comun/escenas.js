@@ -200,13 +200,14 @@ function escenaLectura(v) {
 function escenaRespuesta(v, ctx) {
   const p = v.pregunta;
   const conReloj = Boolean(p.cierraEn);
-  const el = nodo(`<div class="esc juego modo-juego">
-    <div class="q-top">${etiquetaPregunta(p)}<div class="reloj"><span>${p.tiempo}</span></div></div>
+  const izquierda = `<div class="q-top">${etiquetaPregunta(p)}<div class="reloj"><span>${p.tiempo}</span></div></div>
     <div class="enunciado">${p.enunciado || ''}</div>
     ${p.codigo ? `<div class="q-codigo">${p.codigo}</div>` : ''}
-    <div class="q-meta"><span class="cuantos"></span><span>${p.puntos === 'sin' ? '' : `${miles(p.puntos === 'doble' ? 2000 : 1000)} pts máx.`}</span></div>
-    ${opcionesHtml(p)}
-  </div>`);
+    <div class="q-meta"><span class="cuantos"></span><span>${p.puntos === 'sin' ? '' : `${miles(p.puntos === 'doble' ? 2000 : 1000)} pts máx.`}</span></div>`;
+  // diseno=lateral: enunciado a la izquierda y opciones en columna a la derecha
+  const el = nodo(p.diseno === 'lateral'
+    ? `<div class="esc juego modo-juego q-lateral"><div class="q-izq">${izquierda}</div>${opcionesHtml(p)}</div>`
+    : `<div class="esc juego modo-juego">${izquierda}${opcionesHtml(p)}</div>`);
   const reloj = el.querySelector('.reloj');
   const num = reloj.querySelector('span');
   const cuantos = el.querySelector('.cuantos');

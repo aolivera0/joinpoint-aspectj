@@ -183,7 +183,7 @@ Notas: Por eso, su versatilidad también reside en que podemos combinar varios d
 
 ---
 
-:::pregunta tiempo=30
+:::pregunta tiempo=30 diseno=lateral
 ¿Qué métodos selecciona el pointcut `consultas`?
 
 ```aspectj
@@ -272,7 +272,7 @@ Fíjense en algo importante: la clase `Cuenta` no tiene ni una sola línea de re
 
 ---
 
-:::pregunta tiempo=25
+:::pregunta tiempo=25 diseno=lateral
 Con saldo 70 se llama `c.retirar(500)` y lanza una excepción. ¿Qué se imprime?
 
 ```aspectj

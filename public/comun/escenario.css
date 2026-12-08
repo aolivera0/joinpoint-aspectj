@@ -179,6 +179,13 @@
 .q-lista .llamado b { color: var(--jp-amber); font-family: var(--f-mono); font-weight: 600; }
 .q-lista .insignias { display: flex; gap: 16px; }
 
+/* diseno=lateral: enunciado a la izquierda, opciones en columna a la derecha */
+.q-lateral { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); column-gap: 64px; align-items: stretch; }
+.q-lateral .q-izq { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
+.q-lateral .opciones { grid-template-columns: 1fr; align-content: center; gap: 20px; }
+.q-lateral .opcion { min-height: 120px; }
+.q-lateral .dos-opciones .opcion { min-height: 200px; }
+
 /* lectura */
 .q-lectura { justify-content: center; }
 .q-lectura .enunciado { font-size: 84px; max-width: 1700px; }
