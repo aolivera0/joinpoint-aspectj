@@ -1,13 +1,14 @@
 ---
 seccion: Ejemplos intermedios
-presenta: [Nombre del expositor]
+presenta: David Ardila
 minutos: 7
 ---
 
-<!-- layout: portada -->
+<!-- layout: seccion -->
 
 # Ejemplos intermedios
-## AspectJ: control de ejecución y aplicaciones prácticas
+
+AspectJ: control de ejecución y aplicaciones prácticas
 
 ---
 
@@ -34,7 +35,7 @@ Explicar que, a diferencia de `before` o `after`, `around` puede controlar si la
 
 ---
 
-<!-- layout: codigo-dividido -->
+<!-- layout: codigo -->
 
 ## `proceed()`: continuar la operación
 
@@ -87,7 +88,7 @@ Poner como ejemplo una consulta del precio de un producto. Si consultamos varias
 
 ---
 
-<!-- layout: codigo-dividido -->
+<!-- layout: codigo -->
 
 ## Caché con `around`
 
@@ -146,7 +147,7 @@ Por ejemplo, eliminar un producto puede ser una operación exclusiva de administ
 
 ---
 
-<!-- layout: codigo-dividido -->
+<!-- layout: codigo -->
 
 ## Autorizar con `around`
 
@@ -201,7 +202,7 @@ Explicar que las anotaciones funcionan como marcas que podemos colocar directame
 
 ---
 
-<!-- layout: codigo-dividido -->
+<!-- layout: codigo -->
 
 ## Crear y utilizar una anotación
 
@@ -209,9 +210,8 @@ Explicar que las anotaciones funcionan como marcas que podemos colocar directame
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.METHOD)
 public @interface Auditable {}
-```
 
-```java
+// Uso:
 @Auditable
 public void actualizarPrecio(int id, double precio) {
     // Actualizar precio del producto
@@ -224,7 +224,7 @@ Explicar que Retention define cuánto tiempo se conserva la anotación y Target 
 
 ---
 
-<!-- layout: codigo-dividido -->
+<!-- layout: codigo -->
 
 ## Detectar métodos anotados
 
@@ -266,10 +266,6 @@ Destacar que aquí no necesitamos around: solamente queremos registrar la operac
 
 ---
 
-<!-- layout: texto -->
-
-## Comprobemos lo aprendido
-
 :::pregunta tiempo=20
 ¿Qué sucede si un advice `around` no ejecuta `proceed()`?
 
@@ -278,8 +274,6 @@ Destacar que aquí no necesitamos around: solamente queremos registrar la operac
 - [ ] AspectJ genera un error automáticamente.
 
 > `proceed()` permite continuar con la operación interceptada. Si no se invoca, el método original no se ejecuta por esa ruta.
+
+Notas: Cerrar retomando la idea central: AspectJ permite separar comportamientos transversales de la lógica principal y aplicarlos de manera modular.
 :::
-
-Notas:
-
-Cerrar retomando la idea central: AspectJ permite separar comportamientos transversales de la lógica principal y aplicarlos de manera modular.
