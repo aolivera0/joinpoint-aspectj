@@ -98,7 +98,6 @@ aspect CacheAspect {
     double around(int id):
         execution(double ProductoService.consultarPrecio(int))
         && args(id) {
-
         if (cache.containsKey(id))
             return cache.get(id);
 
