@@ -1,0 +1,8 @@
+[LOG] >> Entrando a una operación de la calculadora
+[LOG] << Saliendo de la operación
+Resultado de sumar: 7
+
+[LOG] >> Entrando a una operación de la calculadora
+[LOG] << Saliendo de la operación
+Resultado de multiplicar: 30
+

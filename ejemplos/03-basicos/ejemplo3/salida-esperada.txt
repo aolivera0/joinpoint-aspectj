@@ -1,0 +1,18 @@
+---- Contexto del join point ----
+Tipo (kind)  : method-execution
+Firma        : String ejemplo3.Servicio.saludar(String)
+Nombre método: saludar
+Argumentos   : [Ana]
+Objeto target: Servicio
+Ubicación    : Servicio.java:5
+Hola, Ana
+
+---- Contexto del join point ----
+Tipo (kind)  : method-execution
+Firma        : int ejemplo3.Servicio.sumar(int, int)
+Nombre método: sumar
+Argumentos   : [10, 20]
+Objeto target: Servicio
+Ubicación    : Servicio.java:9
+Resultado: 30
+
