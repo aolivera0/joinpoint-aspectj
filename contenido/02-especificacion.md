@@ -277,10 +277,10 @@ Con saldo 70 se llama `c.retirar(500)` y lanza una excepción. ¿Qué se imprime
 
 ```aspectj
 pointcut retiro(): execution(* banco.Cuenta.retirar(..));
-before():          retiro() { print("A"); }
-after() returning: retiro() { print("B"); }
-after() throwing:  retiro() { print("C"); }
-after():           retiro() { print("D"); }
+before():          retiro() { System.out.println("A"); }
+after() returning: retiro() { System.out.println("B"); }
+after() throwing:  retiro() { System.out.println("C"); }
+after():           retiro() { System.out.println("D"); }
 ```
 
 - [ ] A, B y D
