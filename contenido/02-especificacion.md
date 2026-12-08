@@ -12,20 +12,6 @@ Antes de empezar, vale la pena recordar que AspectJ es una extensión de Java. P
 
 ---
 
-## Recordemos: un filtro de correo
-
-- **Join point:** cada correo que llega
-- **Pointcut:** el filtro, por ejemplo «los correos de mi profesor»
-- **Advice:** la acción, como moverlos a una carpeta
-- Quien envía no sabe que el filtro existe
-- Igual que la clase: **no sabe que hay un aspecto**
-
-Notas: Para tener presente la idea general, pensemos en un sistema de correo. Cada correo que llega sería un join point, es decir, un punto por el que pasa la ejecución del programa. El pointcut sería el filtro, por ejemplo, "todos los correos que vienen de mi profesor". Y el advice sería la acción que aplicamos a los correos que pasan ese filtro, como moverlos a una carpeta o marcarlos como importantes. Además, quien envía el correo no sabe que existe ese filtro; del mismo modo, el código original no sabe que hay un aspecto observándolo.
-
-(Máximo 20 segundos: es un recordatorio de la sección 1.)
-
----
-
 <!-- layout: codigo -->
 ## La anatomía de un aspecto
 
@@ -179,9 +165,8 @@ Notas: Y así llegamos al final de nuestro pointcut. En resumen, `operaciones` s
 - `&&`: se cumplen ambas
 - `||`: se cumple cualquiera
 - `!`: niega una condición
-- Un join point es de **un solo tipo**
 
-```aspectj {1-3|5-7|9-10|12-13}
+```aspectj {1-3|5-7|9-10}
 // Todos los de Cuenta menos los getters
 execution(* banco.Cuenta.*(..))
   && !execution(* banco.Cuenta.get*(..))
@@ -192,14 +177,9 @@ call(* banco.Cuenta.depositar(..))
 
 // Llamadas a Cuenta hechas desde app
 call(* banco.Cuenta.*(..)) && within(app..*)
-
-// Nada: no es llamada y ejecución a la vez
-call(* *(..)) && execution(* *(..))
 ```
 
 Notas: Por eso, su versatilidad también reside en que podemos combinar varios designators mediante operadores booleanos, igual que en Java: `&&` para exigir que se cumplan ambas condiciones, `||` para aceptar cualquiera de las dos y `!` para negar una condición. Por ejemplo, en la primera fila seleccionamos todos los métodos de `Cuenta` excepto los getters; en la tercera, solo las llamadas que se hacen desde el paquete `app`.
-
-(Opcional, último paso:) Eso sí, hay que tener cuidado: un join point es de un solo tipo, así que combinar `call` y `execution` con `&&` no selecciona nada.
 
 ---
 
@@ -212,22 +192,19 @@ pointcut consultas(): execution(public * banco..*.get*(..));
 // a) public double banco.Cuenta.getSaldo()
 // b) private String banco.Cuenta.getTitular()
 // c) public String banco.reportes.Reporte.getResumen(int)
-// d) public void banco.Cuenta.depositar(double)
-// e) public int app.Main.getVersion()
+// d) public int app.Main.getVersion()
 ```
 
 - [ ] Solo a
 - [x] a y c
 - [ ] a, b y c
-- [ ] a, c y e
+- [ ] a, c y d
 
-> b es privado, d no empieza por get y e está en `app`. c sí entra: `banco..` incluye el subpaquete `banco.reportes`.
+> b es privado y d está en `app`. c sí entra: `banco..` incluye el subpaquete `banco.reportes`.
 
-Notas: Ahora pasemos a la primera pregunta. Aquí tenemos un pointcut y cinco métodos: ¿cuáles selecciona? (Esperar respuestas.)
+Notas: Ahora pasemos a la primera pregunta. Aquí tenemos un pointcut y cuatro métodos: ¿cuáles selecciona? (Esperar respuestas.)
 
-La respuesta es a y c. El método b queda fuera porque es privado; el d, porque su nombre no empieza por *get*; y el e, porque está en otro paquete. Fíjense en que el c sí entra, aunque está en `banco.reportes`, gracias al doble punto.
-
-Pregunta de reserva (si sobra tiempo): ¿qué selecciona `call(* *(..)) && execution(* *(..))`? → Nada, porque un join point es de un solo tipo.
+La respuesta es a y c. El método b queda fuera porque es privado y el d, porque está en otro paquete. Fíjense en que el c sí entra, aunque está en `banco.reportes`, gracias al doble punto.
 :::
 
 ---
@@ -296,16 +273,14 @@ Fíjense en algo importante: la clase `Cuenta` no tiene ni una sola línea de re
 ---
 
 :::pregunta tiempo=25
-La cuenta tiene saldo 70 y se llama `c.retirar(500)`, que lanza una excepción. ¿Qué letras se imprimen?
+Con saldo 70 se llama `c.retirar(500)` y lanza una excepción. ¿Qué se imprime?
 
 ```aspectj
-public aspect Pregunta {
-  pointcut retiro(): execution(* banco.Cuenta.retirar(..));
-  before():          retiro() { System.out.println("A"); }
-  after() returning: retiro() { System.out.println("B"); }
-  after() throwing:  retiro() { System.out.println("C"); }
-  after():           retiro() { System.out.println("D"); }
-}
+pointcut retiro(): execution(* banco.Cuenta.retirar(..));
+before():          retiro() { print("A"); }
+after() returning: retiro() { print("B"); }
+after() throwing:  retiro() { print("C"); }
+after():           retiro() { print("D"); }
 ```
 
 - [ ] A, B y D
