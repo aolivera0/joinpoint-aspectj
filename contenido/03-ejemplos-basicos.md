@@ -49,11 +49,12 @@ Para agregar la bitácora con el aspecto, ¿cuántas clases hay que modificar?
 <!-- layout: codigo -->
 ## Ejemplo 1: pointcut + advice
 
-```aspectj {1|3-5|7-9}
+```aspectj {1|3-6|8-10}
 pointcut operaciones(): execution(* Calculadora.*(..));
 
 before(): operaciones() {
-  System.out.println("[LOG] >> Entrando a una operación de la calculadora");
+  System.out.println(
+      "[LOG] >> Entrando a una operación de la calculadora");
 }
 
 after(): operaciones() {
@@ -111,7 +112,8 @@ Dos llamadas, dos pares de mensajes: el aspecto se activó en cada método sin q
 before(double monto): execution(void CuentaBancaria.*(double))
     && args(monto) {
   if (monto <= 0) {
-    throw new IllegalArgumentException("Monto inválido: " + monto);
+    throw new IllegalArgumentException(
+        "Monto inválido: " + monto + " (debe ser mayor que 0)");
   }
   System.out.println("[VALIDACIÓN] Monto válido: " + monto);
 }
@@ -124,10 +126,10 @@ Este fragmento pertenece a un archivo `.aj`. `args(monto)` liga el argumento rea
 :::pregunta tiempo=20
 En el aspecto anterior, ¿qué hace `args(monto)`?
 
-- [ ] `Declara un nuevo campo llamado monto en la clase`
-- [ ] `Filtra los métodos cuyo nombre contiene "monto"`
-- [x] `Captura el valor del argumento y lo expone como variable al advice`
-- [ ] `Cambia el valor del argumento antes de ejecutar el método`
+- [ ] Declara un campo `monto` en la clase
+- [ ] Filtra métodos cuyo nombre tiene monto
+- [x] Pasa el valor del argumento al advice
+- [ ] Cambia el argumento antes del método
 
 > `args` hace dos cosas: filtra por la firma (un `double`) y liga el valor real a `monto`, que el advice puede usar.
 :::
@@ -136,10 +138,10 @@ En el aspecto anterior, ¿qué hace `args(monto)`?
 :::pregunta tiempo=20
 Se ejecuta `cuenta.depositar(-50)`. ¿Qué pasa?
 
-- [ ] `Se deposita -50 y el saldo baja`
-- [ ] `Se imprime "Depósito realizado" y luego se lanza la excepción`
-- [x] `Se lanza IllegalArgumentException y el método depositar nunca llega a ejecutarse`
-- [ ] `AspectJ corrige el monto a 0 y continúa`
+- [ ] Se deposita -50 y el saldo baja
+- [ ] Deposita y luego lanza la excepción
+- [x] Lanza la excepción y no deposita
+- [ ] AspectJ corrige el monto a 0 y sigue
 
 > El `before` corre primero. Al lanzar la excepción, el método original no se ejecuta y el saldo no cambia.
 :::
@@ -174,15 +176,19 @@ Con -50 no aparece "Depósito realizado": el aspecto bloqueó la llamada antes d
 <!-- layout: codigo -->
 ## Ejemplo 3: leer el contexto
 
-```aspectj {1|3-5|6-8}
+```aspectj {1|3-6|7-12}
 pointcut metodosServicio(): execution(* Servicio.*(..));
 
 before(): metodosServicio() {
-  System.out.println("Tipo (kind)  : " + thisJoinPoint.getKind());
-  System.out.println("Firma        : " + thisJoinPoint.getSignature());
-  System.out.println("Argumentos   : " + Arrays.toString(thisJoinPoint.getArgs()));
-  System.out.println("Objeto target: " + thisJoinPoint.getTarget().getClass().getSimpleName());
-  System.out.println("Ubicación    : " + thisJoinPoint.getSourceLocation());
+  JoinPoint jp = thisJoinPoint;
+  System.out.println("Tipo (kind)  : " + jp.getKind());
+  System.out.println("Firma        : " + jp.getSignature());
+  System.out.println("Argumentos   : "
+      + Arrays.toString(jp.getArgs()));
+  System.out.println("Objeto target: "
+      + jp.getTarget().getClass().getSimpleName());
+  System.out.println("Ubicación    : "
+      + jp.getSourceLocation());
 }
 ```
 
@@ -211,8 +217,8 @@ Para la llamada `servicio.sumar(10, 20)`, ¿qué devuelve `thisJoinPoint.getArgs
 
 - [ ] `30`
 - [ ] `["sumar"]`
-- [x] `Un arreglo con los argumentos reales: [10, 20]`
-- [ ] `Nada, getArgs solo funciona con call`
+- [x] Un arreglo con los argumentos: `[10, 20]`
+- [ ] Nada: `getArgs` solo sirve con `call`
 
 > `getArgs()` devuelve los valores con los que se invocó el método, no el resultado.
 :::
