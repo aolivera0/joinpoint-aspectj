@@ -146,6 +146,7 @@ pointcut p(): ______(* Cuenta.retirar(..));
   - `tiempo=30`: segundos para responder, de 10 a 60. Si no se pone, son 20.
   - `puntos=doble`: vale el doble. Úsenlo solo en la última pregunta.
   - `puntos=sin`: no da puntos. Sirve para el calentamiento o para encuestas; puede no tener opción correcta.
+  - `diseno=lateral`: en el proyector, el enunciado y el código van a la izquierda y las opciones en una columna a la derecha. Útil cuando la pregunta lleva código y las opciones no caben debajo.
 
 | Límite | Máximo |
 |---|---|

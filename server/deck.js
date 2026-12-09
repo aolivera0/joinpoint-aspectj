@@ -22,6 +22,7 @@ export const LIMITES = {
   tiempoMax: 60,
 };
 const PUNTOS = ['normal', 'doble', 'sin'];
+const DISENOS = ['normal', 'lateral'];
 
 // ---------------------------------------------------------------- Markdown
 
@@ -305,10 +306,10 @@ function leerPregunta(trozo, { tiempoPorDefecto, problema }) {
   const iAbre = lineas.findIndex((l) => l.trim());
   const atributosTexto = lineas[iAbre].trim().replace(/^:::\s*pregunta/i, '');
 
-  // Atributos: tiempo=20 puntos=doble
+  // Atributos: tiempo=20 puntos=doble diseno=lateral
   const attrs = {};
   for (const m of atributosTexto.matchAll(/(\w+)\s*=\s*("[^"]*"|\S+)/g)) attrs[m[1].toLowerCase()] = m[2].replace(/^"|"$/g, '');
-  for (const k of Object.keys(attrs)) if (!['tiempo', 'puntos'].includes(k)) problema(L(iAbre), 'aviso', `Atributo «${k}» desconocido; se ignora. Los válidos son tiempo y puntos.`);
+  for (const k of Object.keys(attrs)) if (!['tiempo', 'puntos', 'diseno'].includes(k)) problema(L(iAbre), 'aviso', `Atributo «${k}» desconocido; se ignora. Los válidos son tiempo, puntos y diseno.`);
 
   let tiempo = tiempoPorDefecto;
   if (attrs.tiempo !== undefined) {
@@ -322,6 +323,11 @@ function leerPregunta(trozo, { tiempoPorDefecto, problema }) {
   if (!PUNTOS.includes(puntos)) {
     problema(L(iAbre), 'error', `puntos=${attrs.puntos} no es válido: usa puntos=doble o puntos=sin.`);
     puntos = 'normal';
+  }
+  let diseno = (attrs.diseno || 'normal').toLowerCase();
+  if (!DISENOS.includes(diseno)) {
+    problema(L(iAbre), 'error', `diseno=${attrs.diseno} no es válido: usa diseno=lateral (enunciado a la izquierda y opciones a la derecha).`);
+    diseno = 'normal';
   }
 
   // Cierre :::
@@ -406,6 +412,7 @@ function leerPregunta(trozo, { tiempoPorDefecto, problema }) {
     explicacion: explicacionHtml,
     tiempo,
     puntos,
+    diseno,
     notas,
     linea: trozo.linea,
   };

@@ -473,6 +473,7 @@ export class Juego {
       numero: it.numero,
       total: this.deck.totalPreguntas,
       puntos: it.puntos,
+      diseno: it.diseno,
       tiempo: it.tiempo,
       lecturaSeg: this.deck.juego.lecturaSeg,
       enunciado: lanzada ? it.enunciado : null,
