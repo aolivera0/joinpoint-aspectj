@@ -17,9 +17,9 @@ Notas: Dejar el lobby proyectado mientras la gente entra. Presentar al grupo.
 Pregunta de calentamiento: ¿has programado en Java?
 
 - [ ] Sí, bastante
-- [ ] Un poco
-- [ ] Nunca
-- [ ] ¿Java no es un café?
+- [ ] Me defiendo
+- [ ] Nunca lo he usado
+- [ ] ¿Hay más lenguajes que Python?
 :::
 
 ---
@@ -29,10 +29,10 @@ Pregunta de calentamiento: ¿has programado en Java?
 ---
 
 <!-- layout: codigo-dividido -->
-## La misma tarea aparece en varias partes
+## ¿Por qué usar la programación orientada a aspectos?
 
 - A veces, varias partes del programa hacen la misma tarea
-- Por ejemplo: anotar lo que hacen o revisar permisos
+- Por ejemplo: crear una bitácora, revisar permisos o gestionar transacciones.
 - Si esa tarea cambia, hay que cambiar cada copia
 
 ```java
@@ -57,9 +57,8 @@ Notas: Repaso breve: tanto al crear un pedido como al registrar un pago, el prog
 <!-- layout: codigo-dividido -->
 ## ¿Y si usamos una clase?
 
-- Una bitácora es el diario del programa: guarda qué pasó
-- La clase `Bitacora` reúne el código que escribe ese diario
-- Cada operación todavía debe llamarla
+- En la bitácora guardamos lo que pasa en el código
+- Cada operación todavía debe llamar a la clase `Bitacora`
 - Si falta una llamada, esa acción no queda anotada
 
 ```java
@@ -83,7 +82,7 @@ Notas: Una bitácora es como un diario: guarda qué hizo el programa. La clase `
 ---
 
 <!-- layout: imagen -->
-## Un aspecto se puede añadir en varios lugares
+## Se quiere añadir la misma funcionalidad en varios lugares
 
 ![Varias clases conectadas por el aspecto Bitácora, que añade el registro en los lugares elegidos](img/tejido.svg)
 
@@ -92,11 +91,11 @@ Notas: Las líneas verticales representan clases distintas y la línea horizonta
 ---
 
 <!-- layout: codigo-dividido -->
-## AspectJ agrega el registro antes de cada método
+## Primer acercamiento a AspectJ
 
 - `aspect RegistrarEnBitacora` define la regla
-- `execution(...)` elige los métodos que nos interesan
 - `before()` indica cuándo ejecutar la acción
+- `execution(...)` elige los métodos que nos interesan
 - `Bitacora.anotar(...)` guarda el registro
 
 ```aspectj {1|2|3-4|5-7}
@@ -132,7 +131,7 @@ Notas:
 ---
 
 <!-- layout: imagen -->
-## AspectJ añade aspectos al lenguaje Java
+## ¿Qué hace AspectJ?
 
 Además de clases Java, AspectJ permite escribir aspectos que seleccionan métodos y ejecutan una acción antes o después de ellos.
 
@@ -143,7 +142,7 @@ Notas: En Java escribimos clases como `Pedidos` y `Pagos`, con métodos que hace
 ---
 
 <!-- layout: imagen -->
-## `ajc` prepara el programa para una JVM normal
+## Compilación de un programa con AspectJ
 
 ![Flujo de compilación de Java con javac y de Java más AspectJ con ajc, que compila, integra la acción del aspecto y genera archivos class para una JVM normal](img/aspectj-compilacion.svg)
 
@@ -152,7 +151,7 @@ Notas: Con Java normal, `javac` convierte los archivos `.java` en archivos `.cla
 ---
 
 <!-- layout: comparacion -->
-## Prepara el proyecto Hola Mundo
+## Instalación y configuración
 
 ### Instala Java y Maven
 
@@ -174,12 +173,12 @@ mvn archetype:generate
 cd hello-world
 ```
 
-Notas: Maven 3.9 o superior es necesario para la versión del plugin usada en el ejemplo. En el asistente, elige `maven-archetype-quickstart` versión 1.5, y escribe `com.ejemplo` como `groupId`, `hello-world` como `artifactId` y `com.ejemplo` como paquete. Maven crea la estructura, el `pom.xml` y una clase `App`; luego entra en la carpeta con `cd hello-world`. En la siguiente diapositiva añadiremos al POM la configuración de AspectJ. El ejemplo completo ya configurado está en `ejemplos/primer-aspecto-maven/`.
+Notas: Maven 3.9 o superior es necesario para la versión del plugin usada en el ejemplo. En el asistente, elige el arquetipo `maven-archetype-quickstart` versión 1.5 y escribe `com.ejemplo` como `groupId`, `hello-world` como `artifactId` y `com.ejemplo` como paquete. Maven crea la estructura, el `pom.xml` y una clase `App`; luego entra en la carpeta con `cd hello-world`. En la siguiente diapositiva añadiremos al POM la configuración de AspectJ. El ejemplo completo ya configurado está en `ejemplos/primer-aspecto-maven/`.
 
 ---
 
 <!-- layout: codigo-dividido -->
-## Maven prepara AspectJ para compilar
+## Configuración en Maven
 
 - `aspectjrt` aporta la biblioteca que se usa al ejecutar
 - `aspectj-maven-plugin` compila Java y AspectJ con `ajc`
@@ -208,7 +207,7 @@ El bloque muestra las dos piezas principales, no todo el POM. El archivo complet
 ---
 
 <!-- layout: comparacion -->
-## Ejemplo Hola Mundo
+## Hola Mundo en AspectJ
 
 ### Java (`App.java`)
 
@@ -244,3 +243,12 @@ Hola mundo
 ```
 
 Notas: Ejecuta `mvn exec:java` desde `hello-world`, después de configurar el POM como se muestra en el ejemplo completo. `App.main` imprime «Hola mundo». El aspecto selecciona la ejecución de ese método y, con `before()`, imprime «Hola desde AspectJ» justo antes. Por eso el saludo del aspecto aparece primero, aunque `App.java` no lo llama. Maven descarga el plugin y las bibliotecas la primera vez; luego los conserva en su caché.
+
+---
+
+<!-- layout: imagen -->
+## Un aspecto responde dos preguntas
+
+![Diagrama: pointcut elige App.main entre varios métodos; advice define la acción before que imprime el saludo antes de ejecutar App.main](img/puente-aspecto.svg)
+
+Notas: En el ejemplo, AspectJ tuvo que decidir dos cosas. Primero, dónde intervenir: `pointcut` selecciona `App.main`. Segundo, qué hacer y cuándo: el `advice` ejecuta `before` e imprime el saludo antes del método. En la siguiente sección veremos cómo se escriben y combinan estas dos partes.

@@ -20,5 +20,5 @@
     <circle cx="780" cy="240" r="20"/>
   </g>
   <text x="480" y="300" fill="#7A5B00" font-size="28" font-weight="700" text-anchor="middle">Bitácora</text>
-  <text x="480" y="420" fill="#5C5E79" font-size="24" text-anchor="middle">El aspecto actúa en cada clase sin tener que llamarlo</text>
+  <text x="480" y="420" fill="#5C5E79" font-size="24" text-anchor="middle">El aspecto actúa en varias clases sin que estas tengan que llamarlo</text>
 </svg>
