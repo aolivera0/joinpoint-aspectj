@@ -135,7 +135,7 @@ function escenaDiapositiva(v) {
       const cols = (it.columnas || []).map((c) => `<div class="columna"><h3>${c.titulo}</h3>${c.html}</div>`).join('');
       html = `<div class="esc diapo modo-clase l-comparacion">${encabezado(v)}<div class="contenido">${titulo}
         ${it.cuerpo ? `<div class="cuerpo" style="flex:none">${it.cuerpo}</div>` : ''}
-        <div class="columnas">${cols}</div></div>${pie(v)}</div>`;
+        <div class="columnas${it.columnas?.length === 3 ? ' con-pie' : ''}">${cols}</div></div>${pie(v)}</div>`;
       break;
     }
     default: {
