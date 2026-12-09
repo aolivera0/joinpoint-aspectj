@@ -5,11 +5,11 @@ subtitulo: Programación orientada a aspectos sobre Java
 curso: Lenguajes de Programación 2026-2
 fecha: 2026-12-09
 integrantes:
-  - Integrante 1
-  - Integrante 2
-  - Integrante 3
-  - Integrante 4
-  - Integrante 5
+  - Camilo Ferney Londoño Moreno
+  - Martin Moreno Jara
+  - Juan Felipe Pastrana Ramírez
+  - Juan David Ardila Diaz
+  - Angel Humberto Olivera Pinzón
 duracion_min: 40
 secciones:
   - 01-primeros-pasos.md

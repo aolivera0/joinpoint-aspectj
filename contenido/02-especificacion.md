@@ -1,6 +1,6 @@
 ---
 seccion: Especificaciones y particularidades de AspectJ
-presenta: Martín
+presenta: Martin Moreno Jara
 minutos: 9
 ---
 

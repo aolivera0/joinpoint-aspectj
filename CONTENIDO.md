@@ -4,11 +4,11 @@ Cada integrante edita **un archivo** en `contenido/`. Los archivos que hay ahora
 
 | Archivo | Sección | Presenta |
 |---|---|---|
-| `01-primeros-pasos.md` | Primeros pasos (incluye la portada y el calentamiento) | Integrante 1 |
-| `02-especificacion.md` | Breve especificación del lenguaje y particularidades | Integrante 2 |
-| `03-ejemplos-basicos.md` | Ejemplos básicos | Integrante 3 |
-| `04-ejemplos-intermedios.md` | Ejemplos intermedios | Integrante 4 |
-| `05-ejemplos-avanzados.md` | Ejemplos avanzados (incluye el cierre) | Integrante 5 |
+| `01-primeros-pasos.md` | Primeros pasos (incluye la portada y el calentamiento) | Camilo Ferney Londoño Moreno |
+| `02-especificacion.md` | Breve especificación del lenguaje y particularidades | Martin Moreno Jara |
+| `03-ejemplos-basicos.md` | Ejemplos básicos | Juan Felipe Pastrana Ramírez |
+| `04-ejemplos-intermedios.md` | Ejemplos intermedios | Juan David Ardila Diaz |
+| `05-ejemplos-avanzados.md` | Ejemplos avanzados (incluye el cierre) | Angel Humberto Olivera Pinzón |
 
 El orden de las secciones y los datos generales (título, integrantes, fecha) están en `contenido/deck.yml`.
 

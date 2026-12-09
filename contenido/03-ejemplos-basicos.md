@@ -1,6 +1,6 @@
 ---
 seccion: Ejemplos básicos
-presenta: Integrante 3
+presenta: Juan Felipe Pastrana Ramírez
 minutos: 6
 ---
 

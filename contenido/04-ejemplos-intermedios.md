@@ -1,6 +1,6 @@
 ---
 seccion: Ejemplos intermedios
-presenta: David Ardila
+presenta: Juan David Ardila Diaz
 minutos: 7
 ---
 

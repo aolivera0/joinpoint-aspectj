@@ -1,6 +1,6 @@
 ---
 seccion: Primeros pasos
-presenta: Integrante 1
+presenta: Camilo Ferney Londoño Moreno
 minutos: 7
 ---
 
