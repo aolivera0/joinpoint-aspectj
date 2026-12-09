@@ -6,4 +6,5 @@ dist-static/
 
 # Compilador de AspectJ para los ejemplos (se descarga aparte, pesa 15 MB)
 ejemplos/**/lib/
+ejemplos/primer-aspecto-maven/target/
 ajcore.*.txt

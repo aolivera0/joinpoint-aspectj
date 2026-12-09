@@ -246,7 +246,7 @@ function leerDiapositiva(trozo, { problema, dirContenido }) {
   let vinetas = 0;
 
   if (layout === 'comparacion') {
-    // Columnas separadas por ### Título
+    // Dos columnas o dos columnas con una tercera fila a ancho completo.
     const cols = [];
     let intro = [];
     let actual = null;
@@ -257,7 +257,7 @@ function leerDiapositiva(trozo, { problema, dirContenido }) {
       } else if (actual) actual.lineas.push(texto);
       else intro.push(texto);
     });
-    if (cols.length !== 2) problema(trozo.linea, 'error', `El layout «comparacion» necesita exactamente dos columnas, cada una empezando con «### Título». Encontré ${cols.length}.`);
+    if (cols.length !== 2 && cols.length !== 3) problema(trozo.linea, 'error', `El layout «comparacion» necesita dos columnas, o una tercera fila a ancho completo; cada bloque empieza con «### Título». Encontré ${cols.length}.`);
     d.cuerpo = intro.join('\n').trim() ? renderizar(intro.join('\n')).html : '';
     d.columnas = cols.map((c) => {
       const r = renderizar(c.lineas.join('\n'));

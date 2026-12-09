@@ -108,10 +108,13 @@ test('límites de diapositiva', () => {
   assert.ok(msgs.some((m) => /líneas que no existen: 9/.test(m)));
 });
 
-test('comparación necesita dos columnas', () => {
+test('comparación admite dos columnas y una tercera fila a ancho completo', () => {
   const ok = leer('<!-- layout: comparacion -->\n## T\n### A\n```java\nx\n```\n### B\n```aspectj\ny\n```\n');
   assert.deepEqual(errores(ok), []);
   assert.equal(ok.items[0].columnas.length, 2);
+  const conPie = leer('<!-- layout: comparacion -->\n## T\n### A\njava\n### B\naspectj\n### Resultado\n```salida\nok\n```\n');
+  assert.deepEqual(errores(conPie), []);
+  assert.equal(conPie.items[0].columnas.length, 3);
   const mal = leer('<!-- layout: comparacion -->\n## T\n### A\ntexto\n');
   assert.ok(errores(mal).some((p) => /dos columnas/.test(p.mensaje)));
 });
