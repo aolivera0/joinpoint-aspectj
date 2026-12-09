@@ -150,8 +150,13 @@
 .enunciado p + p { margin-top: 16px; }
 .enunciado code, .opcion code, .explica code { font-family: var(--f-mono); font-size: 0.86em; font-weight: 600; }
 .enunciado code { background: rgba(255, 255, 255, 0.12); padding: 0.02em 0.25em; border-radius: 10px; }
-.q-codigo .bloque-codigo { background: rgba(0, 0, 0, 0.3); border-radius: 18px; padding: 22px 0; display: inline-block; max-width: 100%; }
+/* El código cede el alto que sobra; ajustarCodigo() reduce la letra hasta que quepa con las opciones. */
+.q-codigo { flex: 0 1 auto; min-height: 0; display: flex; }
+.q-codigo .bloque-codigo { background: rgba(0, 0, 0, 0.3); border-radius: 18px; padding: 22px 0; max-width: 100%; max-height: 100%; overflow: hidden; }
 .q-codigo .bloque-codigo pre { font-size: 36px; }
+.juego:has(.q-codigo) { gap: 24px; }
+.juego:has(.q-codigo) .enunciado { font-size: 52px; max-width: none; }
+.juego:has(.q-codigo) .opcion { min-height: 96px; padding: 16px 32px; font-size: 36px; }
 .q-codigo .bloque-codigo .ln { padding: 0 36px; }
 .q-meta { display: flex; justify-content: space-between; font-size: 32px; opacity: 0.9; margin-top: auto; font-variant-numeric: tabular-nums; }
 .q-meta b { font-family: var(--f-display); font-weight: 800; }
