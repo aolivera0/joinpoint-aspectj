@@ -157,6 +157,7 @@ export function leerSeccion(texto, archivo, opciones = {}) {
   const problemas = [];
   const problema = (linea, nivel, mensaje) => problemas.push({ archivo, linea, nivel, mensaje });
 
+  texto = texto.replace(/\r\n?/g, '\n');
   let fm;
   try {
     fm = matter(texto);

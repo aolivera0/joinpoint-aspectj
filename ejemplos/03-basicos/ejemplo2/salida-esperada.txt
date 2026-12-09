@@ -1,0 +1,6 @@
+[VALIDACIÓN] Monto válido: 500.0
+Depósito realizado. Saldo: 500.0
+[VALIDACIÓN] Monto válido: 120.0
+Retiro realizado. Saldo: 380.0
+Error capturado: Monto inválido: -50.0 (debe ser mayor que 0)
+

@@ -77,6 +77,14 @@ test('pregunta completa', () => {
   assert.equal(p.explicacion, 'Porque sí.');
 });
 
+test('una pregunta con finales de línea Windows reconoce sus opciones', () => {
+  const fuente = `${CABECERA}:::pregunta tiempo=20\r\n¿Cuántas clases hay que modificar?\r\n\r\n- [x] Ninguna\r\n- [ ] Solo Cuenta\r\n\r\n> El aspecto se teje desde afuera.\r\n:::\r\n`;
+  const r = leerSeccion(fuente, 'prueba.md');
+  assert.deepEqual(errores(r), []);
+  assert.equal(r.items[0].opciones.length, 2);
+  assert.equal(r.items[0].correcta, 0);
+});
+
 test('la pregunta sin puntos puede no tener correcta', () => {
   const r = leer(':::pregunta puntos=sin\n¿Te gusta Java?\n- [ ] Sí\n- [ ] No\n:::\n');
   assert.deepEqual(errores(r), []);
