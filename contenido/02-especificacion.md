@@ -124,9 +124,7 @@ Cuando se trata de métodos, el patrón sigue la forma de su firma. Primero van 
 - `..`: en paquetes, también los subpaquetes; en parámetros, cero o más
 - `+`: el tipo y todos sus subtipos
 
-```aspectj {1-2|3-4|5-6|7-8|9-10}
-// Cualquier método de Cuenta
-execution(* banco.Cuenta.*(..))
+```aspectj {1-2|3-4|5-6|7-8}
 // set… públicos y void, con un solo argumento
 execution(public void set*(*))
 // Cualquier método de banco y sus subpaquetes
@@ -295,26 +293,6 @@ Notas: Vamos con la segunda pregunta. Este aspecto tiene los cuatro tipos de `be
 La respuesta es A, C y D: el `before` siempre se ejecuta; como `retirar` lanza una excepción, se activa el `after throwing`; y el `after` se ejecuta en cualquier caso. El único que no aparece es el `after returning`.
 
 (Opcional:) Y si retiramos solo 30, se imprimirían A, B y D.
-:::
-
----
-
-<!-- layout: codigo-dividido -->
-## `thisJoinPoint`: el contexto del join point
-
-- `getSignature()`: la firma → `Cuenta.retirar(..)`
-- `getArgs()`: los argumentos, como `Object[]` → `[30.0]`
-- `getThis()`: el objeto que se está ejecutando → la instancia de `Cuenta`
-
-```aspectj {1-6|3|5}
-before(): operaciones() {
-  System.out.println("[LOG] "
-    + thisJoinPoint.getSignature().toShortString()
-    + " con argumentos "
-    + java.util.Arrays.toString(thisJoinPoint.getArgs()));
-}
-```
-
-Notas: Para finalizar, quiero mencionar cómo obtiene el advice la información del join point que lo activó, algo muy útil y habitual en el logging. Para ello, AspectJ pone a nuestra disposición, dentro de cualquier advice, el objeto `thisJoinPoint`. A través de él accedemos al contexto de la ejecución: `getSignature` devuelve la firma del join point, como el nombre del método y su clase; `getArgs`, los argumentos como un arreglo de objetos; y `getThis`, el objeto que se está ejecutando en ese momento. Así es como nuestro aspecto imprime "Cuenta.retirar con argumentos 30". En los ejemplos veremos más formas de aprovechar este contexto.
 
 Con esto terminamos el recorrido por las especificaciones y particularidades de AspectJ. Los dejo con [nombre], que nos presentará los ejemplos básicos.
+:::
